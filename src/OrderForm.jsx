@@ -3,6 +3,7 @@ import { supabase } from "./supabase.js";
 import { fileToBase64, TECHNIQUES, MATERIAL_STATUS, SHIPPING_STATUS, PURCHASE_DOC_TYPES, CLIENT_DOC_TYPES } from "./helpers.js";
 import { Section, Grid, Field, ImageUpload, FileUploadBtn, DocsList } from "./ui.jsx";
 import { generateContract } from "./helpers.js";
+import InputNumero from "./InputNumero";
 
 export default function OrderForm({ order, role, worker, onSave, onCancel }) {
   const [form, setForm] = useState(order);
@@ -162,7 +163,7 @@ export default function OrderForm({ order, role, worker, onSave, onCancel }) {
               </div>
               <Grid cols={3}>
                 <Field l="Descripción" style={{ gridColumn:"span 2" }}><input className="input-field" placeholder="Polo manga corta, Taza cerámica..." value={prod.descripcion} onChange={e=>setProd(idx,"descripcion",e.target.value)} /></Field>
-                <Field l="Cantidad"><input className="input-field" type="number" min="1" value={prod.cantidad} onChange={e=>setProd(idx,"cantidad",e.target.value)} /></Field>
+                <Field l="Cantidad"><InputNumero className="input-field" min="1" value={prod.cantidad} onChange={e=>setProd(idx,"cantidad",e.target.value)} /></Field>
                 <Field l="Talla / Medida"><input className="input-field" placeholder="M, L, XL / 15x20cm" value={prod.talla} onChange={e=>setProd(idx,"talla",e.target.value)} /></Field>
                 <Field l="Color del Producto"><input className="input-field" placeholder="Blanco, Negro..." value={prod.color} onChange={e=>setProd(idx,"color",e.target.value)} /></Field>
                 <Field l="Técnica">
@@ -449,10 +450,10 @@ function EnvioSection({ form, setS, uploadGuide }) {
       {/* Package */}
       <h4 style={{ fontSize:12, fontWeight:700, color:"#6B6B8A", textTransform:"uppercase", letterSpacing:.5, margin:"16px 0 10px" }}>Dimensiones del Paquete</h4>
       <Grid cols={4}>
-        <Field l="Largo (cm)"><input className="input-field" type="number" min="1" placeholder="0" value={s.boxLength||""} onChange={e=>setS("boxLength",e.target.value)} /></Field>
-        <Field l="Ancho (cm)"><input className="input-field" type="number" min="1" placeholder="0" value={s.boxWidth||""} onChange={e=>setS("boxWidth",e.target.value)} /></Field>
-        <Field l="Alto (cm)"><input className="input-field" type="number" min="1" placeholder="0" value={s.boxHeight||""} onChange={e=>setS("boxHeight",e.target.value)} /></Field>
-        <Field l="Peso (kg)"><input className="input-field" type="number" min="0.1" step="0.1" placeholder="0.0" value={s.boxWeight||""} onChange={e=>setS("boxWeight",e.target.value)} /></Field>
+        <Field l="Largo (cm)"><InputNumero className="input-field" min="1" placeholder="0" value={s.boxLength||""} onChange={e=>setS("boxLength",e.target.value)} /></Field>
+        <Field l="Ancho (cm)"><InputNumero className="input-field" min="1" placeholder="0" value={s.boxWidth||""} onChange={e=>setS("boxWidth",e.target.value)} /></Field>
+        <Field l="Alto (cm)"><InputNumero className="input-field" min="1" placeholder="0" value={s.boxHeight||""} onChange={e=>setS("boxHeight",e.target.value)} /></Field>
+        <Field l="Peso (kg)"><InputNumero className="input-field" min="0.1" step="0.1" placeholder="0.0" value={s.boxWeight||""} onChange={e=>setS("boxWeight",e.target.value)} /></Field>
       </Grid>
 
       {/* Skydropx */}
